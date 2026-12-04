@@ -26,14 +26,18 @@
 #include <mpv/render_gl.h>
 #if defined(__PSV__) || defined(PS4)
 #include <GLES2/gl2.h>
+#elif defined(__SWITCH__) || defined(__SWITCH2__)
+#include <GLES3/gl3.h>
 #else
 #include <glad/glad.h>
 #endif
 #ifdef __SDL2__
 #include <SDL2/SDL.h>
-#else
+#elif defined(__GLFW__)
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
+#else
+#include <EGL/egl.h>
 #endif
 #if defined(USE_GL2)
 // 对于 OpenGL 2.0 平台，不支持独立创建 framebuffer
