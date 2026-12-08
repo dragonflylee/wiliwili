@@ -13,9 +13,14 @@ public:
 
     virtual void onError(const std::string& error);
 
+    virtual void onClearHistory();
+
     void requestData(bool refresh = false);
 
     void requestHistoryVideoList();
+
+    /// 清空所有历史记录
+    void requestClearHistory();
 
 protected:
     bilibili::HistoryVideoListCursor cursor;
