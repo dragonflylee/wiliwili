@@ -123,12 +123,44 @@ MineHistory::~MineHistory() { brls::Logger::debug("Fragment MineHistoryActivity:
 brls::View* MineHistory::create() { return new MineHistory(); }
 
 void MineHistory::onCreate() {
+    brls::Logger::info("MineHistory::onCreate");
     this->registerTabAction("wiliwili/mine/refresh_history"_i18n, brls::ControllerButton::BUTTON_X,
                             ShortcutHelper::getRefresh(),
                             [this](brls::View* view) -> bool {
                                 this->recyclingGrid->refresh();
                                 return true;
                             });
+
+    this->registerTabAction("wiliwili/mine/clear_history"_i18n, brls::ControllerButton::BUTTON_Y,
+                            [this](brls::View* view) -> bool {
+                                this->showClearHistoryDialog();
+                                return true;
+                            });
+}
+
+void MineHistory::showClearHistoryDialog() {
+    auto* datasource = recyclingGrid->getDataSource();
+    if (!datasource || datasource->getItemCount() == 0) {
+        brls::Application::notify("wiliwili/mine/history_empty"_i18n);
+        return;
+    }
+    auto dialog = new brls::Dialog("wiliwili/mine/clear_history_hint"_i18n);
+    dialog->addButton("hints/cancel"_i18n, []() {});
+    dialog->addButton("hints/ok"_i18n, [this]() {
+        brls::sync([this]() {
+            this->recyclingGrid->showSkeleton();
+            this->requestClearHistory();
+        });
+    });
+    dialog->open();
+}
+
+void MineHistory::onClearHistory() {
+    brls::Application::notify("wiliwili/mine/clear_history_success"_i18n);
+    // 显示空列表，避免继续显示已删除的条目
+    auto* datasource = dynamic_cast<DataSourceMineHistoryVideoList*>(recyclingGrid->getDataSource());
+    if (datasource) datasource->clearData();
+    recyclingGrid->setEmpty();
 }
 
 void MineHistory::onHistoryList(const bilibili::HistoryVideoResultWrapper& result) {

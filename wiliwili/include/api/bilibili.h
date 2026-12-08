@@ -187,6 +187,10 @@ public:
                                const std::function<void(HistoryVideoResultWrapper)>& callback = nullptr,
                                const ErrorCallback& error                                     = nullptr);
 
+    /// clear all person history videos
+    static void clear_my_history(const std::string& csrf, const std::function<void()>& callback = nullptr,
+                                 const ErrorCallback& error = nullptr);
+
     // 稍后再看 watch later
     static void getWatchLater(const std::function<void(WatchLaterListWrapper)>& callback = nullptr,
                               const ErrorCallback& error                                 = nullptr);
