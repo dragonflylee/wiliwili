@@ -251,6 +251,15 @@ void BilibiliClient::get_my_history(const HistoryVideoListCursor& cursor,
                                                     callback, error);
 }
 
+/// clear person history videos
+void BilibiliClient::clear_my_history(const std::string& csrf, const std::function<void()>& callback,
+                                      const ErrorCallback& error) {
+    cpr::Payload payload = {
+        {"csrf", csrf},
+    };
+    HTTP::postResultAsync(Api::HistoryClear, {}, payload, callback, error);
+}
+
 // get watch later list
 void BilibiliClient::getWatchLater(const std::function<void(WatchLaterListWrapper)>& callback,
                                    const bilibili::ErrorCallback& error) {

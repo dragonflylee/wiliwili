@@ -27,6 +27,10 @@ public:
 
     void onError(const std::string &error) override;
 
+    void onClearHistory() override;
+
 private:
+    void showClearHistoryDialog();
+
     BRLS_BIND(RecyclingGrid, recyclingGrid, "mine/history/recyclingGrid");
 };
