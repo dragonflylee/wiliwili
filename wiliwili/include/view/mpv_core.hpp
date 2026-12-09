@@ -84,6 +84,7 @@ typedef void (*mpvRenderContextReportSwapFunc)(mpv_render_context *ctx);
 typedef uint64_t (*mpvRenderContextUpdateFunc)(mpv_render_context *ctx);
 typedef void (*mpvRenderContextFreeFunc)(mpv_render_context *ctx);
 typedef unsigned long (*mpvClientApiVersionFunc)();
+typedef int (*mpvRequestLogMessagesFunc)(mpv_handle *ctx, const char *level);
 
 extern mpvSetOptionStringFunc mpvSetOptionString;
 extern mpvObservePropertyFunc mpvObserveProperty;
@@ -107,6 +108,7 @@ extern mpvRenderContextReportSwapFunc mpvRenderContextReportSwap;
 extern mpvRenderContextUpdateFunc mpvRenderContextUpdate;
 extern mpvRenderContextFreeFunc mpvRenderContextFree;
 extern mpvClientApiVersionFunc mpvClientApiVersion;
+extern mpvRequestLogMessagesFunc mpvRequestLogMessages;
 #else
 #define mpvSetOptionString mpv_set_option_string
 #define mpvObserveProperty mpv_observe_property
@@ -130,6 +132,7 @@ extern mpvClientApiVersionFunc mpvClientApiVersion;
 #define mpvRenderContextUpdate mpv_render_context_update
 #define mpvRenderContextFree mpv_render_context_free
 #define mpvClientApiVersion mpv_client_api_version
+#define mpvRequestLogMessages mpv_request_log_messages
 #endif
 
 class MPVCore : public brls::Singleton<MPVCore> {

@@ -382,6 +382,9 @@
                                 id="tools/config_dir"
                                 title="@i18n/wiliwili/setting/tools/others/config"/>
 
+                         <brls:BooleanCell
+                                id="tools/debug"/>
+
                         <brls:RadioCell
                                 id="tools/release_checker"/>
 

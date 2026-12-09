@@ -37,6 +37,7 @@ mpvRenderContextReportSwapFunc mpvRenderContextReportSwap;
 mpvRenderContextUpdateFunc mpvRenderContextUpdate;
 mpvRenderContextFreeFunc mpvRenderContextFree;
 mpvClientApiVersionFunc mpvClientApiVersion;
+mpvRequestLogMessagesFunc mpvRequestLogMessages;
 #endif
 
 #ifdef MPV_USE_FB
@@ -258,6 +259,7 @@ void initMpvProc(Module dll, fnGetProcAddress pGetProcAddress) {
         (mpvRenderContextSetUpdateCallbackFunc)pGetProcAddress(dll, "mpv_render_context_set_update_callback");
     mpvRenderContextReportSwap = (mpvRenderContextReportSwapFunc)pGetProcAddress(dll, "mpv_render_context_report_swap");
     mpvClientApiVersion        = (mpvClientApiVersionFunc)pGetProcAddress(dll, "mpv_client_api_version");
+    mpvRequestLogMessages      = (mpvRequestLogMessagesFunc)pGetProcAddress(dll, "mpv_request_log_messages");
 }
 #endif
 
@@ -387,6 +389,9 @@ void MPVCore::init() {
         if (brls::Logger::getLogLevel() >= brls::LogLevel::LOG_DEBUG) {
             mpvSetOptionString(mpv, "msg-level", "all=v");
         }
+    } else if (brls::Application::isDebuggingViewEnabled()) {
+        mpvRequestLogMessages(mpv, "info");
+        mpvSetOptionString(mpv, "log-file", fmt::format("mpv_{}.log", std::time(nullptr)).c_str());
     }
 
     if (mpvInitialize(mpv) < 0) {
