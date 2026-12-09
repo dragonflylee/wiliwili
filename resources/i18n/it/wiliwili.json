@@ -114,7 +114,8 @@
         "open": "Come installare icona del desktop",
         "error": "Se riscontri un bug",
         "hot_key": "Tasti rapidi",
-        "font": "Imposta font personalizzato"
+        "font": "Imposta font personalizzato",
+        "debug": "Modalità debug (riavvia mpv)"
       },
       "test": {
         "header": "Diagnostica",

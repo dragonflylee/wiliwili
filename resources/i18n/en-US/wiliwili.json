@@ -114,7 +114,8 @@
         "open": "How to install desktop icon",
         "error": "If you encounter a bug",
         "hot_key": "Hot keys",
-        "font": "Set custom font"
+        "font": "Set custom font",
+        "debug": "Debug mode (restart mpv)"
       },
       "test": {
         "header": "Diagnostics",
