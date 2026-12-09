@@ -213,6 +213,12 @@ void SettingActivity::onContentAvailable() {
         return true;
     });
 
+    btnDebug->init("wiliwili/setting/tools/tutorial/debug"_i18n, brls::Application::isDebuggingViewEnabled(),
+                   [](bool value) {
+                       brls::Application::enableDebuggingView(value);
+                       MPVCore::instance().restart();
+                   });
+
     btnTutorialFont->registerClickAction([](...) -> bool {
         auto dialog =
             new brls::Dialog((brls::Box*)brls::View::createFromXMLResource("fragment/settings_tutorial_font.xml"));
