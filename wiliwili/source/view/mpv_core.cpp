@@ -265,7 +265,7 @@ void initMpvProc(Module dll, fnGetProcAddress pGetProcAddress) {
 
 MPVCore::MPVCore() {
 #if defined(MPV_BUNDLE_DLL)
-    HMODULE hMpv = ::LoadLibraryW(L"libmpv-2.dll");
+    HMODULE hMpv = ::LoadLibraryExW(L"libmpv-2.dll", nullptr, LOAD_LIBRARY_SEARCH_APPLICATION_DIR);
     if (!hMpv) {
         HRSRC hSrc   = ::FindResource(nullptr, "MPV", RT_RCDATA);
         HGLOBAL hRes = ::LoadResource(nullptr, hSrc);
